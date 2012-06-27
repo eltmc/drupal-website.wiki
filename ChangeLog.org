@@ -1,2 +1,192 @@
 * Adding a committee page
 
+Edit existing committee page at /aboutus/committee and rename to /aboutus/committee2
+
+** Install Profile2 module
+
+We need Profile2 to create a committee profile.
+
+In a terminal:
+: cd i/sites/<sitename>
+: drush dl profile2
+: drush en -y profile2
+: drush cc all
+
+(Can also do this from Admin->Modules)
+
+** Adjust the main profile
+
+Go to Admin->Structure->Profile Types
+Set main profile not to be visible during registration (for now)
+
+** Create a member profile
+
+Go to Admin->Structure->Profile Types
+Add profile type "Member Profile"
+- Show during registration: yes
+
+Manage fields:
+- Label: First name
+- Field: text
+- Required: no
+- Help: -
+- Size: 60
+- Text processing: plain text
+- Default value: 
+- No values: 1
+- Max length: 255
+- Private: no
+
+Ditto for "Last name".
+
+** Create a committee Profile
+
+Go to Admin->Structure->Profile Types
+Add profile type "Committee Profile"
+
+- Show during registration: no
+
+Manage fields:
+- Label: Your role on the committee
+- Machine name: field_committee_role
+- Field: List (text)
+- Widget: checkboxes/radio buttons.
+- Required: yes
+- Help: Indicate the role or roles you perform, if any.
+- Number of values: Unlimited
+Click ok
+- Allowed values: 
+#+BEGIN_QUOTE
+chair|Chairperson
+vicechair|Vice Chairperson
+secretary|Secretary
+treasurer|Treasurer
+fundraiser|Fundraiser
+membership|Membership Secretary
+social|Social Convenor
+newsletter|Newsletter Editor
+nearlynewsales|Nearly-new Sales Coordinator
+antenatal|Antenatal Class Coordinator
+webmaster|Website Coordinator
+triplets|Triplets Coordinator
+oxgangs|Oxgangs Group Convenor
+comelybank|Comely Bank Group Convenor
+westedin|Edinburgh West Group Convenor
+joppa|Joppa Group Convenor
+westlothian|West Lothian Group Convenor
+#+END_QUOTE
+
+
+- Size: 60
+- Text processing: plain text
+- Default value: 
+- No values: 1
+- Max length: 255
+- Private: no
+
+
+Add existing field 'field_image'
+- Label: Your picture
+- Field: Image
+- Widget: Image
+- Required: yes
+- Machine name: field_committee_image
+- Field: List (text)
+- Help: This will appear on the committee page.
+- Required: yes
+- Default: none
+- Allowed extensions: png, gif, jpg, jpeg
+- Files directory: images/directory
+- Max dims: none
+- Min dims: 150x150
+- Max size: 1.5MB
+- Preview: thumbnail
+- Progress: Bar
+- No values: 1
+- Upload dest: public
+
+Add a new field:
+- Label: Brief introduction
+- Machine name: field_committee_intro
+- Field: Long text
+- Widget: text area
+- Required: no
+- Help text: Add a sentence or two about yourself, preferably in the first person, for example: "I am a professional wrestler, a parent of quintuplets, who enjoys breeding hamsters and watching CBeebies."  Don't describe your committee role, that is described elsewhere!
+- Rows: 3
+- Size: 60
+- Text processing: plain text
+- Default value: none
+- No values: 1
+- Max length: 255
+- Make content private: no
+
+Click on "Manage Display" tab
+- Set "Your picture" field to use image style "medium".
+
+** Adjust permissions
+
+Go to People->Permissions->Roles
+
+Mark the permissions for the profiles such that:
+ - members (and above) can edit and view their member profile
+ - committee (and above) can edit and view their committee profile
+
+** Fill out some or all committee info
+
+Go to Users
+Filter by committee role
+Edit a user
+Add member and committee info 
+
+** Create a committee members view
+
+Go to Admin->Structure->Views
+
+Click on "Add new view"
+
+- Description: "Committee Members"
+- Show: Users, Unsorted
+- Path: /aboutus/committtee2 (for now)
+- Display format: HTML List of Fields
+- Items to display: 0 (unlimited)
+- Use a pager: no
+- Create a menu link: no (for now)
+- Create a block: no
+
+Click on "Continue and edit"
+
+Set pager to 0 items per page (unlimited)
+
+Add filter criteria (for this page):
+- Field: User Roles
+- Operator: is one of "committee"
+
+
+The trick to getting the profile fields is as follows. Click on "Advanced", 
+- Add a relationship
+- Select "User: Profile" from the list
+- Identifier: Committee Profile
+- Require this: no
+- Profile types: Committee profile (only)
+- Administrative Title: Committee Profile
+
+Repeat with "Member Profile"
+
+Then you can add fields. Add
+- Committee picture
+- First name
+- Last name
+- Committee role
+- Committee description
+
+All should have no label.  Role should be excluded from display. Picture image style should be thumbnail.
+
+In the field settings, first and last name should be inline.
+Empty fields should be hidden.
+
+In format (HTML list) settings,
+- Group by role (use rendered output)
+- List type: unordered
+
+Gah, sql errors:
+SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'AS users_, users.name AS users_name, users.uid AS uid, 'profile2' AS field_data_' at line 1
