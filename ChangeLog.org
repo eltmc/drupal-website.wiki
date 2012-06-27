@@ -166,11 +166,22 @@ The trick to getting the profile fields is as follows. Click on "Advanced",
 - Add a relationship
 - Select "User: Profile" from the list
 - Identifier: Committee Profile
-- Require this: no
+- Require this: yes 
 - Profile types: Committee profile (only)
 - Administrative Title: Committee Profile
 
-Repeat with "Member Profile"
+Requiring the relationship is important to avoid obscure errors like this being generated:
+#+BEGIN_QUOTE
+An AJAX HTTP error occurred.
+HTTP Result Code: 200
+Debugging information follows.
+Path: /admin/structure/views/view/committee_members/preview/page/ajax
+StatusText: OK
+ResponseText: 
+Fatal error:  __clone method called on non-object in /home/edinburg/i/sites/edinburghtwins.co.uk/sites/all/modules/views/modules/field/views_handler_field_field.inc on line 663
+#+END_QUOTE
+
+Repeat with "Member Profile", although leave the "require this relationship" setting false (else users with no name set will be excluded, and we won't know to remind them)
 
 Then you can add fields. Add
 - Committee picture
@@ -187,6 +198,8 @@ Empty fields should be hidden.
 In format (HTML list) settings,
 - Group by role (use rendered output)
 - List type: unordered
+- Sorting: none (or you get duplicates!)
 
-Gah, sql errors:
-SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'AS users_, users.name AS users_name, users.uid AS uid, 'profile2' AS field_data_' at line 1
+
+This is the basics.  After this I had to do more twiddling, including inserting a CSS class into the picture field so I cold float:left it, and add another style to make the layout tables width:100%.
+
