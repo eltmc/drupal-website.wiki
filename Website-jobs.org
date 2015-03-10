@@ -1,0 +1,28 @@
+This is my current estimate of what needs to be done, by whom, and how often.
+
+
+| desc                                                       | level            | approx frequency |
+|------------------------------------------------------------+------------------+------------------|
+| Monitor webmaster@ account for registrations, approve/deny | editor           | daily            |
+| Make blog posts                                            | editor           | weekly           |
+| Make site announcements                                    | editor           | weekly           |
+| Update general site content                                | editor           | weekly           |
+| Update FAQs                                                | editor           | quarterly        |
+| Check links page, remove broken links, add new suggestions | editor           | quarterly        |
+|------------------------------------------------------------+------------------+------------------|
+| Maintain Amazon account                                    | manager          | quarterly        |
+| Maintain PayPal account                                    | manager          | quarterly        |
+| Update Google group membership, assist newcomers           | manager          | quarterly        |
+| Update club groups on website                              | manager          | biquarterly      |
+| Update the committee roles on website                      | manager          | quarterly        |
+| Update site structure                                      | manager/sysadmin | yearly           |
+| Monitor / renew edinburghtwins.co.uk domain registration   | manager          | (multi) yearly?  |
+|------------------------------------------------------------+------------------+------------------|
+| Monitor backup emails                                      | sysadmin         | daily/quarterly  |
+| Perform Drupal update                                      | sysadmin         | monthly          |
+| Perform Drupal upgrade                                     | sysadmin         | quarterly        |
+| Site maintenance / dealing with Eleven2 support            | sysadmin         | quarterly        |
+| Maintain/check backup scripts                              | sysadmin         | biquarterly      |
+| Maintain domain registration configuration                 | sysadmin         | (multi) yearly?  |
+| Recover site from backup                                   | sysadmin         | never?           |
+
